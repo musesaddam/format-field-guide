@@ -15,27 +15,111 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Discord Timestamps in Embeds, Webhooks and Bot Messages",
-  "description": "Where Discord timestamp markdown renders in embeds and webhooks, and how the ISO 8601 embed footer timestamp field differs from markdown codes.",
-  "datePublished": "2026-12-14",
-  "author": {
-    "@type": "Organization",
-    "name": "Format Field Guide"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Format Field Guide"
-  },
-  "mainEntityOfPage": "https://musesaddam.github.io/format-field-guide/discord-timestamps-in-embeds-and-bots.html"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://musesaddam.github.io/format-field-guide/#website",
+      "name": "Format Field Guide",
+      "url": "https://musesaddam.github.io/format-field-guide/",
+      "description": "A technical reference for Discord timestamp formats: the seven styles t, T, d, D, f, F and R, syntax anatomy, embeds, and the seconds vs milliseconds bug.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://musesaddam.github.io/format-field-guide/discord-timestamps-in-embeds-and-bots.html#webpage",
+      "url": "https://musesaddam.github.io/format-field-guide/discord-timestamps-in-embeds-and-bots.html",
+      "name": "Discord Timestamps in Embeds, Webhooks and Bot Messages | Format Field Guide",
+      "description": "Where Discord timestamp markdown renders in embeds and webhooks, and how the ISO 8601 embed footer timestamp field differs from markdown codes.",
+      "isPartOf": {
+        "@id": "https://musesaddam.github.io/format-field-guide/#website"
+      },
+      "inLanguage": "en",
+      "breadcrumb": {
+        "@id": "https://musesaddam.github.io/format-field-guide/discord-timestamps-in-embeds-and-bots.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://musesaddam.github.io/format-field-guide/discord-timestamps-in-embeds-and-bots.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://musesaddam.github.io/format-field-guide/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Discord Timestamps in Embeds, Webhooks and Bot Messages",
+          "item": "https://musesaddam.github.io/format-field-guide/discord-timestamps-in-embeds-and-bots.html"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Discord Timestamps in Embeds, Webhooks and Bot Messages",
+      "description": "Where Discord timestamp markdown renders in embeds and webhooks, and how the ISO 8601 embed footer timestamp field differs from markdown codes.",
+      "datePublished": "2026-12-14",
+      "author": {
+        "@type": "Organization",
+        "name": "Format Field Guide"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Format Field Guide",
+        "url": "https://musesaddam.github.io/format-field-guide/"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://musesaddam.github.io/format-field-guide/discord-timestamps-in-embeds-and-bots.html#webpage"
+      },
+      "@id": "https://musesaddam.github.io/format-field-guide/discord-timestamps-in-embeds-and-bots.html#article",
+      "isPartOf": {
+        "@id": "https://musesaddam.github.io/format-field-guide/#website"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do timestamp codes render inside embed fields?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Timestamp markdown renders in embed descriptions and field values, so a bot can place a code such as the F style in a field and each reader sees their local time. Keep the code out of backticks, and remember that embed titles and footer text do not run markdown the same way, so test those spots separately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the embed timestamp field different from timestamp markdown?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The embed timestamp field takes an ISO 8601 date string and prints it in the footer area, styled by Discord. Timestamp markdown is a code inside message text that you place and style yourself with t, T, d, D, f, F or R. Use the field for a posted at line and markdown for event starts and deadlines in the body."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my webhook footer show the wrong hour?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The ISO string in the timestamp field is probably missing its timezone designator, so Discord reads the value differently than you intended. Send a full string with a Z for UTC or an explicit offset, then compare the footer against a markdown F code for the same moment in the message body to confirm both agree."
+          }
+        }
+      ],
+      "@id": "https://musesaddam.github.io/format-field-guide/discord-timestamps-in-embeds-and-bots.html#faq",
+      "isPartOf": {
+        "@id": "https://musesaddam.github.io/format-field-guide/discord-timestamps-in-embeds-and-bots.html#webpage"
+      }
+    }
+  ]
 }
 </script>
 </head>
 <body>
 <header class="topbar"><div class="topbar-inner">
-<a class="brand" href="index.html">Format <span>Field Guide</span></a>
+<a class="brand" href="https://musesaddam.github.io/format-field-guide/">Format <span>Field Guide</span></a>
 <nav aria-label="Primary">
-<a href="index.html">Index</a>
+<a href="https://musesaddam.github.io/format-field-guide/">discord timestamp generator</a>
 <a href="about.html">About</a>
 <a href="contact.html">Contact</a>
 <a href="privacy.html">Privacy</a>
@@ -46,7 +130,7 @@
 <p class="kicker">Reference / Bots and embeds</p>
 <h1>Discord Timestamps in Embeds, Webhooks and Bot Messages</h1>
 <p class="lede">Timestamp markdown works inside bot messages and most of an embed, but an embed also has a separate timestamp field that follows different rules. Mixing the two mechanisms up is the usual source of confusion.</p>
-<p>Start with the familiar part. A timestamp code such as <code>&lt;t:1735689600:F&gt;</code> is message markdown. Anywhere Discord parses markdown in a message, the code renders as a date and time in each reader's locale and timezone. That includes ordinary message content sent by a bot, and it includes the text areas of an embed that support markdown. The <a href="index.html">Format Field Guide index</a> summarises the seven styles; this page is about where those codes survive inside automated messages.</p>
+<p>Start with the familiar part. A timestamp code such as <code>&lt;t:1735689600:F&gt;</code> is message markdown. Anywhere Discord parses markdown in a message, the code renders as a date and time in each reader's locale and timezone. That includes ordinary message content sent by a bot, and it includes the text areas of an embed that support markdown. The <a href="https://musesaddam.github.io/format-field-guide/">Format Field Guide index</a> summarises the seven styles; this page is about where those codes survive inside automated messages.</p>
 <h2>Where timestamp markdown renders</h2>
 <div class="table-wrap"><table>
 <caption>Table 1. Timestamp markdown by location</caption>
@@ -88,6 +172,15 @@
 <h2>Editing, caching, and testing</h2>
 <p>Edited messages re-render their timestamps, so a bot can correct a schedule by editing the original message rather than posting a new one. Readers see the updated local times with no action needed. This also means a wrong value is fixable in place, which is worth remembering before you delete and repost an announcement and lose its reactions and thread.</p>
 <p>Test in a private channel with two style letters and one relative code, and check the footer separately from the body. If the body renders but the footer looks wrong, suspect the ISO string, most often a missing timezone designator. If the footer is right but the body shows raw codes, the code is probably in a title or footer text field where markdown does not run.</p>
+<section>
+<h2>Frequently asked questions</h2>
+<h3>Do timestamp codes render inside embed fields?</h3>
+<p>Yes. Timestamp markdown renders in embed descriptions and field values, so a bot can place a code such as the F style in a field and each reader sees their local time. Keep the code out of backticks, and remember that embed titles and footer text do not run markdown the same way, so test those spots separately.</p>
+<h3>How is the embed timestamp field different from timestamp markdown?</h3>
+<p>The embed timestamp field takes an ISO 8601 date string and prints it in the footer area, styled by Discord. Timestamp markdown is a code inside message text that you place and style yourself with t, T, d, D, f, F or R. Use the field for a posted at line and markdown for event starts and deadlines in the body.</p>
+<h3>Why does my webhook footer show the wrong hour?</h3>
+<p>The ISO string in the timestamp field is probably missing its timezone designator, so Discord reads the value differently than you intended. Send a full string with a Z for UTC or an explicit offset, then compare the footer against a markdown F code for the same moment in the message body to confirm both agree.</p>
+</section>
 </article>
 </main>
 <footer>

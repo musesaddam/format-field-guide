@@ -16,18 +16,76 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Format Field Guide",
-  "url": "https://musesaddam.github.io/format-field-guide/",
-  "description": "A technical reference for Discord timestamp formats: the seven styles t, T, d, D, f, F and R, syntax anatomy, embeds, and the seconds vs milliseconds bug."
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://musesaddam.github.io/format-field-guide/#website",
+      "name": "Format Field Guide",
+      "url": "https://musesaddam.github.io/format-field-guide/",
+      "description": "A technical reference for Discord timestamp formats: the seven styles t, T, d, D, f, F and R, syntax anatomy, embeds, and the seconds vs milliseconds bug.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://musesaddam.github.io/format-field-guide/#webpage",
+      "url": "https://musesaddam.github.io/format-field-guide/",
+      "name": "Discord Timestamp Formats Reference | Format Field Guide",
+      "description": "A technical reference for Discord timestamp formats: the seven styles t, T, d, D, f, F and R, syntax anatomy, embeds, and the seconds vs milliseconds bug.",
+      "isPartOf": {
+        "@id": "https://musesaddam.github.io/format-field-guide/#website"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does each part of <t:UNIX:STYLE> mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The t marks a timestamp, UNIX is seconds since 1 January 1970 UTC, and STYLE is one of t, T, d, D, f, F or R. Leave the style out and Discord uses f, the short date and time style, as the default."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which style should I use for an event announcement?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use F for the weekday, full date and clock time in one line, and add R if a relative phrase such as in 3 days helps readers judge urgency. Keep t for same day reminders where the date is already clear."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my timestamp show a year far in the future?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You pasted milliseconds where Discord expects seconds. Present day seconds have 10 digits and milliseconds have 13. Divide the longer value by 1000, or use a seconds based function, and the date lands back in the present."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do readers in different places see different times?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Discord renders the same stored moment in each reader local timezone and locale. The code never changes, and a 24 hour clock or day first date order for one reader still points at the identical instant as another reader display."
+          }
+        }
+      ],
+      "@id": "https://musesaddam.github.io/format-field-guide/#faq",
+      "isPartOf": {
+        "@id": "https://musesaddam.github.io/format-field-guide/#webpage"
+      }
+    }
+  ]
 }
 </script>
 </head>
 <body>
 <header class="topbar"><div class="topbar-inner">
-<a class="brand" href="index.html">Format <span>Field Guide</span></a>
+<a class="brand" href="https://musesaddam.github.io/format-field-guide/">Format <span>Field Guide</span></a>
 <nav aria-label="Primary">
-<a href="index.html">Index</a>
+<a href="https://musesaddam.github.io/format-field-guide/">discord timestamp generator</a>
 <a href="about.html">About</a>
 <a href="contact.html">Contact</a>
 <a href="privacy.html">Privacy</a>
@@ -62,6 +120,35 @@
 <li><a href="unix-seconds-vs-milliseconds.html">Unix Seconds vs Milliseconds: The Discord Timestamp Bug Everyone Hits Once</a><br>The 10 digit and 13 digit values, how to spot the error, and fixes by language.</li>
 </ul>
 <p>Start with the styles comparison if you are choosing a format today. Start with the anatomy piece if a code you posted rendered as plain text, because that symptom almost always traces back to one malformed part.</p>
+<section>
+<h2>How timestamp formatting works in practice</h2>
+<p>The code packs two decisions into one short string. The Unix number fixes the moment, with no timezone attached, while the style letter decides how much of that moment a reader sees. Swap t for F and the moment stays the same, but the display grows from a clock time to a weekday, full date and clock time.</p>
+<p>Nothing in the code says Berlin, Toronto or UTC. Discord checks the reader device settings and prints the local equivalent, so two screenshots of one announcement can show different hours and both be correct.</p>
+</section>
+<section>
+<h2>Who this reference is for</h2>
+<p>Server admins posting event starts, moderators setting deadlines, bot builders assembling message strings, and anyone who has seen a date in the year 57000 and wondered which digit went wrong. Each article answers one narrow question with the exact syntax behind it. Run a busy schedule channel and the gaps between d, D, f and F matter, because compact rows scan faster and written dates leave less room for locale confusion.</p>
+</section>
+<section>
+<h2>Common format mistakes and quick fixes</h2>
+<p>Three faults account for most broken timestamps. First, a millisecond value pasted where seconds belong pushes the date tens of thousands of years ahead: present day seconds have 10 digits, milliseconds have 13, so count digits before posting. Second, a missing angle bracket, colon or style letter leaves the code as plain text. Third, wrong case: t and T, d and D, and f and F are different styles, never a harmless styling choice.</p>
+<p>A quieter mistake is a style that hides needed detail. A bare short time suits a same day reminder but gives no date to tomorrow readers. Pair an absolute F code with a relative R code: one states the exact moment, the other says how soon it arrives.</p>
+</section>
+<section>
+<h2>What the guides cover</h2>
+<p>One guide compares all seven styles side by side, one takes the syntax apart character by character, and one weighs short against long date formats. The embeds guide covers where timestamp markdown renders in bot and webhook messages, including the footer field with its different rules. The final guide tackles seconds against milliseconds, with fixes by language.</p>
+</section>
+<section>
+<h2>Frequently asked questions</h2>
+<h3>What does each part of &lt;t:UNIX:STYLE&gt; mean?</h3>
+<p>The t marks a timestamp, UNIX is seconds since 1 January 1970 UTC, and STYLE is one of t, T, d, D, f, F or R. Leave the style out and Discord uses f, the short date and time style, as the default.</p>
+<h3>Which style should I use for an event announcement?</h3>
+<p>Use F for the weekday, full date and clock time in one line, and add R if a relative phrase such as in 3 days helps readers judge urgency. Keep t for same day reminders where the date is already clear.</p>
+<h3>Why does my timestamp show a year far in the future?</h3>
+<p>You pasted milliseconds where Discord expects seconds. Present day seconds have 10 digits and milliseconds have 13. Divide the longer value by 1000, or use a seconds based function, and the date lands back in the present.</p>
+<h3>Why do readers in different places see different times?</h3>
+<p>Discord renders the same stored moment in each reader local timezone and locale. The code never changes, and a 24 hour clock or day first date order for one reader still points at the identical instant as another reader display.</p>
+</section>
 </article>
 </main>
 <footer>

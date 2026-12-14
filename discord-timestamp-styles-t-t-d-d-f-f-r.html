@@ -15,27 +15,111 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Discord Timestamp Styles t, T, d, D, f, F and R, Side by Side",
-  "description": "All seven Discord timestamp styles compared on the same Unix values, with example outputs and guidance on choosing t, T, d, D, f, F or R.",
-  "datePublished": "2026-12-14",
-  "author": {
-    "@type": "Organization",
-    "name": "Format Field Guide"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Format Field Guide"
-  },
-  "mainEntityOfPage": "https://musesaddam.github.io/format-field-guide/discord-timestamp-styles-t-t-d-d-f-f-r.html"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://musesaddam.github.io/format-field-guide/#website",
+      "name": "Format Field Guide",
+      "url": "https://musesaddam.github.io/format-field-guide/",
+      "description": "A technical reference for Discord timestamp formats: the seven styles t, T, d, D, f, F and R, syntax anatomy, embeds, and the seconds vs milliseconds bug.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://musesaddam.github.io/format-field-guide/discord-timestamp-styles-t-t-d-d-f-f-r.html#webpage",
+      "url": "https://musesaddam.github.io/format-field-guide/discord-timestamp-styles-t-t-d-d-f-f-r.html",
+      "name": "Discord Timestamp Styles t, T, d, D, f, F and R, Side by Side | Format Field Guide",
+      "description": "All seven Discord timestamp styles compared on the same Unix values, with example outputs and guidance on choosing t, T, d, D, f, F or R.",
+      "isPartOf": {
+        "@id": "https://musesaddam.github.io/format-field-guide/#website"
+      },
+      "inLanguage": "en",
+      "breadcrumb": {
+        "@id": "https://musesaddam.github.io/format-field-guide/discord-timestamp-styles-t-t-d-d-f-f-r.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://musesaddam.github.io/format-field-guide/discord-timestamp-styles-t-t-d-d-f-f-r.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://musesaddam.github.io/format-field-guide/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Discord Timestamp Styles t, T, d, D, f, F and R, Side by Side",
+          "item": "https://musesaddam.github.io/format-field-guide/discord-timestamp-styles-t-t-d-d-f-f-r.html"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Discord Timestamp Styles t, T, d, D, f, F and R, Side by Side",
+      "description": "All seven Discord timestamp styles compared on the same Unix values, with example outputs and guidance on choosing t, T, d, D, f, F or R.",
+      "datePublished": "2026-12-14",
+      "author": {
+        "@type": "Organization",
+        "name": "Format Field Guide"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Format Field Guide",
+        "url": "https://musesaddam.github.io/format-field-guide/"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://musesaddam.github.io/format-field-guide/discord-timestamp-styles-t-t-d-d-f-f-r.html#webpage"
+      },
+      "@id": "https://musesaddam.github.io/format-field-guide/discord-timestamp-styles-t-t-d-d-f-f-r.html#article",
+      "isPartOf": {
+        "@id": "https://musesaddam.github.io/format-field-guide/#website"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between t and T?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both show the clock time only, in the reader timezone. The t style gives a short time such as 12:00 AM, while T adds seconds, such as 12:00:00 AM. Seconds rarely help in an announcement, so t suits reminders and T suits logs, race results or any post where the exact second is the point."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should I use R instead of a fixed date and time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use R when urgency matters more than the calendar, for deadlines, countdowns and closing times, because it prints a relative phrase such as in 3 days and keeps updating. Pair it with an absolute style such as F in the same message, so readers who plan ahead still get the exact weekday, date and hour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the case of the style letter matter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, case is part of the syntax. Lowercase t, d and f are the short forms, uppercase T, D and F are the long forms, and R is relative time. Swapping case changes the display rather than breaking the code, which makes it an easy mistake to miss when proofreading a busy announcement."
+          }
+        }
+      ],
+      "@id": "https://musesaddam.github.io/format-field-guide/discord-timestamp-styles-t-t-d-d-f-f-r.html#faq",
+      "isPartOf": {
+        "@id": "https://musesaddam.github.io/format-field-guide/discord-timestamp-styles-t-t-d-d-f-f-r.html#webpage"
+      }
+    }
+  ]
 }
 </script>
 </head>
 <body>
 <header class="topbar"><div class="topbar-inner">
-<a class="brand" href="index.html">Format <span>Field Guide</span></a>
+<a class="brand" href="https://musesaddam.github.io/format-field-guide/">Format <span>Field Guide</span></a>
 <nav aria-label="Primary">
-<a href="index.html">Index</a>
+<a href="https://musesaddam.github.io/format-field-guide/">discord timestamp generator</a>
 <a href="about.html">About</a>
 <a href="contact.html">Contact</a>
 <a href="privacy.html">Privacy</a>
@@ -46,7 +130,7 @@
 <p class="kicker">Reference / Styles</p>
 <h1>Discord Timestamp Styles t, T, d, D, f, F and R, Side by Side</h1>
 <p class="lede">Seven letters, one stored moment. This page puts every Discord timestamp style on the same values so you can see exactly what each letter adds, removes, or rewords before you post.</p>
-<p>A Discord timestamp has the form <code>&lt;t:UNIX:STYLE&gt;</code>, where UNIX is a count of seconds since 1 January 1970 UTC and STYLE is a single letter. Swap the letter and the underlying moment stays identical while the rendered text changes completely. That separation is the whole design: authors store precision once, readers get a display matched to their locale and timezone. The <a href="index.html">Format Field Guide index</a> lists the same seven styles in a compact table if you only need a quick lookup.</p>
+<p>A Discord timestamp has the form <code>&lt;t:UNIX:STYLE&gt;</code>, where UNIX is a count of seconds since 1 January 1970 UTC and STYLE is a single letter. Swap the letter and the underlying moment stays identical while the rendered text changes completely. That separation is the whole design: authors store precision once, readers get a display matched to their locale and timezone. The <a href="https://musesaddam.github.io/format-field-guide/">Format Field Guide index</a> lists the same seven styles in a compact table if you only need a quick lookup.</p>
 <p>One caution applies to every example here. Discord renders timestamps following each reader's locale and timezone, so 4:20 PM might appear as 16:20 elsewhere and a short date might swap day and month order. Treat example outputs as illustrations of shape, not guaranteed strings.</p>
 <h2>The seven styles on one value</h2>
 <p>The table uses <code>1735689600</code>, midnight UTC on 1 January 2025. Notice how much each style keeps: time styles drop the date, date styles drop the clock, only <code>f</code> and <code>F</code> carry both, and only <code>R</code> is relative to now.</p>
@@ -84,6 +168,15 @@
 <li>Countdown or recency signal: <code>R</code>, backed by an absolute style nearby.</li>
 </ul>
 <p>The official <a href="https://discord.com/developers/docs/reference">Discord developer documentation reference</a> documents this markdown syntax alongside the rest of the message formatting rules, and it is the source to check if a style ever behaves differently than this table suggests.</p>
+<section>
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between t and T?</h3>
+<p>Both show the clock time only, in the reader timezone. The t style gives a short time such as 12:00 AM, while T adds seconds, such as 12:00:00 AM. Seconds rarely help in an announcement, so t suits reminders and T suits logs, race results or any post where the exact second is the point.</p>
+<h3>When should I use R instead of a fixed date and time?</h3>
+<p>Use R when urgency matters more than the calendar, for deadlines, countdowns and closing times, because it prints a relative phrase such as in 3 days and keeps updating. Pair it with an absolute style such as F in the same message, so readers who plan ahead still get the exact weekday, date and hour.</p>
+<h3>Does the case of the style letter matter?</h3>
+<p>Yes, case is part of the syntax. Lowercase t, d and f are the short forms, uppercase T, D and F are the long forms, and R is relative time. Swapping case changes the display rather than breaking the code, which makes it an easy mistake to miss when proofreading a busy announcement.</p>
+</section>
 </article>
 </main>
 <footer>

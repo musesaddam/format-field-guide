@@ -15,27 +15,111 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Anatomy of a Discord Timestamp: Angle Brackets, Unix Seconds, Style Letter",
-  "description": "The five parts of a Discord timestamp code explained: angle brackets, the t marker, Unix seconds, the style letter, and common failure modes.",
-  "datePublished": "2026-12-14",
-  "author": {
-    "@type": "Organization",
-    "name": "Format Field Guide"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Format Field Guide"
-  },
-  "mainEntityOfPage": "https://musesaddam.github.io/format-field-guide/anatomy-of-a-discord-timestamp.html"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://musesaddam.github.io/format-field-guide/#website",
+      "name": "Format Field Guide",
+      "url": "https://musesaddam.github.io/format-field-guide/",
+      "description": "A technical reference for Discord timestamp formats: the seven styles t, T, d, D, f, F and R, syntax anatomy, embeds, and the seconds vs milliseconds bug.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://musesaddam.github.io/format-field-guide/anatomy-of-a-discord-timestamp.html#webpage",
+      "url": "https://musesaddam.github.io/format-field-guide/anatomy-of-a-discord-timestamp.html",
+      "name": "Anatomy of a Discord Timestamp: Angle Brackets, Unix Seconds, Style Letter | Format Field Guide",
+      "description": "The five parts of a Discord timestamp code explained: angle brackets, the t marker, Unix seconds, the style letter, and common failure modes.",
+      "isPartOf": {
+        "@id": "https://musesaddam.github.io/format-field-guide/#website"
+      },
+      "inLanguage": "en",
+      "breadcrumb": {
+        "@id": "https://musesaddam.github.io/format-field-guide/anatomy-of-a-discord-timestamp.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://musesaddam.github.io/format-field-guide/anatomy-of-a-discord-timestamp.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://musesaddam.github.io/format-field-guide/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Anatomy of a Discord Timestamp: Angle Brackets, Unix Seconds, Style Letter",
+          "item": "https://musesaddam.github.io/format-field-guide/anatomy-of-a-discord-timestamp.html"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Anatomy of a Discord Timestamp: Angle Brackets, Unix Seconds, Style Letter",
+      "description": "The five parts of a Discord timestamp code explained: angle brackets, the t marker, Unix seconds, the style letter, and common failure modes.",
+      "datePublished": "2026-12-14",
+      "author": {
+        "@type": "Organization",
+        "name": "Format Field Guide"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Format Field Guide",
+        "url": "https://musesaddam.github.io/format-field-guide/"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://musesaddam.github.io/format-field-guide/anatomy-of-a-discord-timestamp.html#webpage"
+      },
+      "@id": "https://musesaddam.github.io/format-field-guide/anatomy-of-a-discord-timestamp.html#article",
+      "isPartOf": {
+        "@id": "https://musesaddam.github.io/format-field-guide/#website"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What happens if I leave out the style letter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Discord falls back to the f style, which shows a short date and time such as January 1, 2025 12:00 AM in the reader locale. The code still works, but spelling the letter out is clearer for anyone editing the message later, and it protects you if you actually wanted the weekday from F or the countdown from R."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my timestamp show as plain text?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One of the five parts is malformed. Check the angle brackets at both ends, the t marker, both colons, and a style letter in the correct case, with no spaces inside the code. A single missing bracket or a stray space stops Discord recognising the syntax, so the whole string prints exactly as typed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the Unix number be negative?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A negative value counts seconds before 1 January 1970 UTC, so historical dates can be stored the same way as future ones. Keep the minus sign directly against the digits with no space, and pick a date style such as D or F, since a relative R phrase for a distant past date adds little."
+          }
+        }
+      ],
+      "@id": "https://musesaddam.github.io/format-field-guide/anatomy-of-a-discord-timestamp.html#faq",
+      "isPartOf": {
+        "@id": "https://musesaddam.github.io/format-field-guide/anatomy-of-a-discord-timestamp.html#webpage"
+      }
+    }
+  ]
 }
 </script>
 </head>
 <body>
 <header class="topbar"><div class="topbar-inner">
-<a class="brand" href="index.html">Format <span>Field Guide</span></a>
+<a class="brand" href="https://musesaddam.github.io/format-field-guide/">Format <span>Field Guide</span></a>
 <nav aria-label="Primary">
-<a href="index.html">Index</a>
+<a href="https://musesaddam.github.io/format-field-guide/">discord timestamp generator</a>
 <a href="about.html">About</a>
 <a href="contact.html">Contact</a>
 <a href="privacy.html">Privacy</a>
@@ -46,7 +130,7 @@
 <p class="kicker">Reference / Syntax</p>
 <h1>Anatomy of a Discord Timestamp: Angle Brackets, Unix Seconds, Style Letter</h1>
 <p class="lede">A Discord timestamp is five parts in a fixed order. When a code renders as plain text instead of a formatted date, one of those parts is malformed. This page names each part and the failure it causes.</p>
-<p>Take a working example: <code>&lt;t:1735689600:F&gt;</code>. It renders as a long date and time with weekday, adjusted to each reader's timezone and locale. The compact index on the <a href="index.html">Format Field Guide homepage</a> shows the same value in all seven styles. Here the goal is different: pull the code apart so you can diagnose your own.</p>
+<p>Take a working example: <code>&lt;t:1735689600:F&gt;</code>. It renders as a long date and time with weekday, adjusted to each reader's timezone and locale. The compact index on the <a href="https://musesaddam.github.io/format-field-guide/">Format Field Guide homepage</a> shows the same value in all seven styles. Here the goal is different: pull the code apart so you can diagnose your own.</p>
 <div class="table-wrap"><table>
 <caption>Table 1. The five parts of &lt;t:1735689600:F&gt;</caption>
 <thead><tr><th>Part</th><th>Text</th><th>Role</th></tr></thead>
@@ -90,6 +174,15 @@
 <li>One style letter, correct case, or no letter for the <code>f</code> default.</li>
 </ol>
 <p>Run through that list and nearly every broken timestamp explains itself: five parts, no options, no timezone field, because the reader's client supplies everything the code leaves out.</p>
+<section>
+<h2>Frequently asked questions</h2>
+<h3>What happens if I leave out the style letter?</h3>
+<p>Discord falls back to the f style, which shows a short date and time such as January 1, 2025 12:00 AM in the reader locale. The code still works, but spelling the letter out is clearer for anyone editing the message later, and it protects you if you actually wanted the weekday from F or the countdown from R.</p>
+<h3>Why does my timestamp show as plain text?</h3>
+<p>One of the five parts is malformed. Check the angle brackets at both ends, the t marker, both colons, and a style letter in the correct case, with no spaces inside the code. A single missing bracket or a stray space stops Discord recognising the syntax, so the whole string prints exactly as typed.</p>
+<h3>Can the Unix number be negative?</h3>
+<p>Yes. A negative value counts seconds before 1 January 1970 UTC, so historical dates can be stored the same way as future ones. Keep the minus sign directly against the digits with no space, and pick a date style such as D or F, since a relative R phrase for a distant past date adds little.</p>
+</section>
 </article>
 </main>
 <footer>
