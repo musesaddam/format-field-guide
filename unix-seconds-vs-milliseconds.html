@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unix Seconds vs Milliseconds: The Discord Timestamp Bug Everyone Hits Once | Format Field Guide</title>
+<meta name="description" content="Why a 13 digit millisecond value breaks a Discord timestamp, how to spot it by digit count, and conversions for JavaScript, Python, Java, PHP and Go.">
+<link rel="canonical" href="https://musesaddam.github.io/format-field-guide/unix-seconds-vs-milliseconds.html">
+<meta property="og:title" content="Unix Seconds vs Milliseconds: The Discord Timestamp Bug Everyone Hits Once">
+<meta property="og:description" content="Why a 13 digit millisecond value breaks a Discord timestamp, how to spot it by digit count, and conversions for JavaScript, Python, Java, PHP and Go.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://musesaddam.github.io/format-field-guide/unix-seconds-vs-milliseconds.html">
+<meta property="og:site_name" content="Format Field Guide">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Unix Seconds vs Milliseconds: The Discord Timestamp Bug Everyone Hits Once",
+  "description": "Why a 13 digit millisecond value breaks a Discord timestamp, how to spot it by digit count, and conversions for JavaScript, Python, Java, PHP and Go.",
+  "datePublished": "2026-12-14",
+  "author": {
+    "@type": "Organization",
+    "name": "Format Field Guide"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Format Field Guide"
+  },
+  "mainEntityOfPage": "https://musesaddam.github.io/format-field-guide/unix-seconds-vs-milliseconds.html"
+}
+</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">Format <span>Field Guide</span></a>
+<nav aria-label="Primary">
+<a href="index.html">Index</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</div></header>
+<main>
+<article>
+<p class="kicker">Reference / Unix time</p>
+<h1>Unix Seconds vs Milliseconds: The Discord Timestamp Bug Everyone Hits Once</h1>
+<p class="lede">Your timestamp renders a date in the year 57000, or something close to it. Nothing is wrong with Discord. You pasted milliseconds where seconds belong, and the fix takes one division.</p>
+<p>A Discord timestamp stores Unix time in seconds: <code>&lt;t:1735689600:F&gt;</code> is midnight UTC on 1 January 2025, rendered for each reader in their own timezone. The <a href="index.html">Format Field Guide index</a> lists the display styles that can follow the number. This page is about the number itself, and the unit mismatch that produces the most recognisable broken timestamp in Discord.</p>
+<h2>Ten digits versus thirteen</h2>
+<p>Present day Unix time in seconds has 10 digits. The same moment in milliseconds has 13 digits, because each second contains a thousand milliseconds and the count grows by a factor of a thousand. That digit count is your fastest diagnostic. Before posting any timestamp, count: 10 digits is a plausible present day value, 13 digits is milliseconds until proven otherwise.</p>
+<div class="table-wrap"><table>
+<caption>Table 1. The same moment in two units</caption>
+<thead><tr><th>Unit</th><th>Value</th><th>Digits</th><th>As a Discord code</th></tr></thead>
+<tbody>
+<tr><td>Seconds</td><td><code>1735689600</code></td><td>10</td><td><code>&lt;t:1735689600:F&gt;</code> renders 1 Jan 2025</td></tr>
+<tr><td>Milliseconds</td><td><code>1735689600000</code></td><td>13</td><td><code>&lt;t:1735689600000:F&gt;</code> renders far future</td></tr>
+</tbody></table></div>
+<p>Why does the wrong unit produce such an extreme date? Discord reads the number as seconds since 1 January 1970 UTC. A millisecond value is a thousand times larger than the seconds value, so Discord places the moment a thousand times further from the epoch. The result lands tens of thousands of years ahead. The code is well formed, which is why Discord renders it confidently instead of rejecting it. Syntax checks cannot save you here; only unit checks can. The counting system itself is explained in <a href="https://www.rfc-editor.org/rfc/rfc3339">RFC 3339</a> terms for date time representation, and the epoch convention behind it is the same one your code libraries use.</p>
+<h2>Where milliseconds sneak in</h2>
+<p>JavaScript is the usual source. <code>Date.now()</code> returns milliseconds, and <code>getTime()</code> on a Date object does the same. Developers building a timestamp code from either value must convert before interpolating. Java's <code>System.currentTimeMillis()</code> announces its unit in its name, which helps, while several database functions return milliseconds or microseconds depending on the column type.</p>
+<p>Python sits on the other side: <code>time.time()</code> returns seconds, but as a float with a fractional part. That produces the sibling bug, a code containing a decimal point such as <code>&lt;t:1735689600.123:F&gt;</code>, which fails to parse and shows as plain text. The <a href="anatomy-of-a-discord-timestamp.html">anatomy of a Discord timestamp</a> covers why the seconds field must be a bare integer.</p>
+<div class="table-wrap"><table>
+<caption>Table 2. Common time sources and their units</caption>
+<thead><tr><th>Source</th><th>Unit</th><th>Conversion for Discord</th></tr></thead>
+<tbody>
+<tr><td>JavaScript <code>Date.now()</code></td><td>Milliseconds</td><td><code>Math.floor(Date.now() / 1000)</code></td></tr>
+<tr><td>JavaScript <code>date.getTime()</code></td><td>Milliseconds</td><td><code>Math.floor(date.getTime() / 1000)</code></td></tr>
+<tr><td>Python <code>time.time()</code></td><td>Seconds, float</td><td><code>int(time.time())</code></td></tr>
+<tr><td>Python <code>datetime.timestamp()</code></td><td>Seconds, float</td><td><code>int(dt.timestamp())</code></td></tr>
+<tr><td>Java <code>Instant.getEpochSecond()</code></td><td>Seconds</td><td>Use directly</td></tr>
+<tr><td>Java <code>System.currentTimeMillis()</code></td><td>Milliseconds</td><td>Divide by 1000</td></tr>
+<tr><td>PHP <code>time()</code></td><td>Seconds</td><td>Use directly</td></tr>
+<tr><td>Go <code>time.Now().Unix()</code></td><td>Seconds</td><td>Use directly</td></tr>
+<tr><td>Go <code>time.Now().UnixMilli()</code></td><td>Milliseconds</td><td>Divide by 1000</td></tr>
+</tbody></table></div>
+<h2>The fix, and rounding direction</h2>
+<p>Divide milliseconds by 1000 and drop the fractional part. Flooring is the right default for a moment that has a sub-second component, because it keeps the rendered second at or before the true instant, matching how clocks truncate rather than round. In practice the difference is under a second and invisible in most styles, but <code>T</code> style displays seconds, and a bot logging events may care. Whatever you choose, choose once and apply it in one helper function, so every code your bot emits goes through the same conversion. That matters most in automated messages, covered in <a href="discord-timestamps-in-embeds-and-bots.html">Discord timestamps in embeds, webhooks and bot messages</a>, where a unit bug repeats on every post until someone notices.</p>
+<pre><code>// JavaScript: milliseconds in, Discord code out
+function discordTimestamp(date, style = "F") {
+  const seconds = Math.floor(date.getTime() / 1000);
+  return "&lt;t:" + seconds + ":" + style + "&gt;";
+}</code></pre>
+<p>A defensive helper can also sanity check magnitude. If the seconds value exceeds 9999999999, the input was almost certainly milliseconds that slipped through, and the function can divide again or throw during development. Such guards catch values arriving from APIs whose documentation never stated a unit.</p>
+<h2>Related unit traps</h2>
+<ul>
+<li><strong>Microseconds and nanoseconds.</strong> Some logging systems count in microseconds (16 digits) or nanoseconds (19 digits). The digit count test catches these too: divide by a million or a billion respectively to reach seconds.</li>
+<li><strong>Seconds since a different epoch.</strong> A few systems count from 2001 or from a platform specific start. The value looks plausible in size but lands decades off. Check the epoch if a converted date is wrong by a round number of years.</li>
+<li><strong>String formatting.</strong> Thousands separators, plus signs, and scientific notation all break the integer field. Format the number plainly before interpolation.</li>
+</ul>
+<p>Everyone who builds with Discord timestamps hits the millisecond bug once, usually in a public channel, usually with a year that has five digits. The lasting fix is not vigilance but structure: one conversion helper, a digit count check before posting, and a quick render test in a private channel. After that, the bug becomes something you diagnose in other people's messages at a glance, which is the closest thing this corner of Discord formatting has to a rite of passage.</p>
+</article>
+</main>
+<footer>
+<span>Format Field Guide. A technical reference for Discord timestamp formats.</span>
+<span><a href="about.html">About</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="privacy.html">Privacy</a></span>
+</footer>
+</body>
+</html>

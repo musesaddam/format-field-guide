@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discord Timestamp Formats Reference | Format Field Guide</title>
+<meta name="description" content="A technical reference for Discord timestamp formats: the seven styles t, T, d, D, f, F and R, syntax anatomy, embeds, and the seconds vs milliseconds bug.">
+<link rel="canonical" href="https://musesaddam.github.io/format-field-guide/">
+<meta name="google-site-verification" content="AIoJ-VDIyu0MJ6j12Pf9-ejQH0FWiaNnf_ltpWmtdrY" />
+<meta property="og:title" content="Discord Timestamp Formats Reference">
+<meta property="og:description" content="A technical reference for Discord timestamp formats: the seven styles t, T, d, D, f, F and R, syntax anatomy, embeds, and the seconds vs milliseconds bug.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://musesaddam.github.io/format-field-guide/">
+<meta property="og:site_name" content="Format Field Guide">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Format Field Guide",
+  "url": "https://musesaddam.github.io/format-field-guide/",
+  "description": "A technical reference for Discord timestamp formats: the seven styles t, T, d, D, f, F and R, syntax anatomy, embeds, and the seconds vs milliseconds bug."
+}
+</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">Format <span>Field Guide</span></a>
+<nav aria-label="Primary">
+<a href="index.html">Index</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</div></header>
+<main>
+<article>
+<p class="kicker">Technical reference / Discord timestamps</p>
+<h1>Format Field Guide</h1>
+<p class="lede">A Discord timestamp is a short code that stores one exact moment and lets each reader see that moment in their own timezone and locale. The code never changes. The display does.</p>
+<p>Every timestamp follows the same pattern: <code>&lt;t:UNIX:STYLE&gt;</code>. The middle number is Unix time in seconds, counted from 1 January 1970 UTC. The final letter picks one of seven display styles, from a bare clock time to a relative phrase such as "in 3 days". Because Discord renders the code on the reader side, a poster in Berlin and a reader in Toronto can share one message and each see a correct local time, with no manual conversion and no timezone maths in the thread.</p>
+<p>That rendering rule matters when you read the table below. The example outputs use one fixed value, <code>1735689600</code>, which is midnight UTC at the start of 1 January 2025. Your client may show a different hour, a different date order, or a 24 hour clock. Those differences are expected behaviour, not errors in the code.</p>
+<div class="table-wrap"><table>
+<caption>Table 1. The seven Discord timestamp styles, one value</caption>
+<thead><tr><th>Style</th><th>Name</th><th>Example code</th><th>Example output</th></tr></thead>
+<tbody>
+<tr><td><code>t</code></td><td>Short time</td><td><code>&lt;t:1735689600:t&gt;</code></td><td>12:00 AM</td></tr>
+<tr><td><code>T</code></td><td>Long time</td><td><code>&lt;t:1735689600:T&gt;</code></td><td>12:00:00 AM</td></tr>
+<tr><td><code>d</code></td><td>Short date</td><td><code>&lt;t:1735689600:d&gt;</code></td><td>01/01/2025</td></tr>
+<tr><td><code>D</code></td><td>Long date</td><td><code>&lt;t:1735689600:D&gt;</code></td><td>January 1, 2025</td></tr>
+<tr><td><code>f</code></td><td>Short date and time</td><td><code>&lt;t:1735689600:f&gt;</code></td><td>January 1, 2025 12:00 AM</td></tr>
+<tr><td><code>F</code></td><td>Long date and time</td><td><code>&lt;t:1735689600:F&gt;</code></td><td>Wednesday, January 1, 2025 12:00 AM</td></tr>
+<tr><td><code>R</code></td><td>Relative time</td><td><code>&lt;t:1735689600:R&gt;</code></td><td>2 years ago, or similar</td></tr>
+</tbody></table></div>
+<p>If you would rather generate codes without hand-counting seconds since 1970, you can use <a href="https://dctimestampgen.com/">https://dctimestampgen.com/</a> and paste the result into your message. This guide covers the part a generator cannot decide for you: which style fits the message, where the code works, and why a value with too many digits produces a date tens of thousands of years away.</p>
+<h2>Reference articles</h2>
+<ul class="index-list">
+<li><a href="discord-timestamp-styles-t-t-d-d-f-f-r.html">Discord Timestamp Styles t, T, d, D, f, F and R, Side by Side</a><br>All seven styles compared on the same values, with guidance on picking one.</li>
+<li><a href="anatomy-of-a-discord-timestamp.html">Anatomy of a Discord Timestamp: Angle Brackets, Unix Seconds, Style Letter</a><br>Each character in the syntax, what breaks when a part is wrong, and the default style.</li>
+<li><a href="short-vs-long-discord-date-formats.html">Short vs Long Discord Date Formats: Picking d, D, f or F</a><br>Space, scanning speed, and locale ambiguity across the four date styles.</li>
+<li><a href="discord-timestamps-in-embeds-and-bots.html">Discord Timestamps in Embeds, Webhooks and Bot Messages</a><br>Where timestamp markdown renders inside embeds, and how the footer field differs.</li>
+<li><a href="unix-seconds-vs-milliseconds.html">Unix Seconds vs Milliseconds: The Discord Timestamp Bug Everyone Hits Once</a><br>The 10 digit and 13 digit values, how to spot the error, and fixes by language.</li>
+</ul>
+<p>Start with the styles comparison if you are choosing a format today. Start with the anatomy piece if a code you posted rendered as plain text, because that symptom almost always traces back to one malformed part.</p>
+</article>
+</main>
+<footer>
+<span>Format Field Guide. A technical reference for Discord timestamp formats.</span>
+<span><a href="about.html">About</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="privacy.html">Privacy</a></span>
+</footer>
+</body>
+</html>

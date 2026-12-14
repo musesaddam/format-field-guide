@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discord Timestamp Styles t, T, d, D, f, F and R, Side by Side | Format Field Guide</title>
+<meta name="description" content="All seven Discord timestamp styles compared on the same Unix values, with example outputs and guidance on choosing t, T, d, D, f, F or R.">
+<link rel="canonical" href="https://musesaddam.github.io/format-field-guide/discord-timestamp-styles-t-t-d-d-f-f-r.html">
+<meta property="og:title" content="Discord Timestamp Styles t, T, d, D, f, F and R, Side by Side">
+<meta property="og:description" content="All seven Discord timestamp styles compared on the same Unix values, with example outputs and guidance on choosing t, T, d, D, f, F or R.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://musesaddam.github.io/format-field-guide/discord-timestamp-styles-t-t-d-d-f-f-r.html">
+<meta property="og:site_name" content="Format Field Guide">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Discord Timestamp Styles t, T, d, D, f, F and R, Side by Side",
+  "description": "All seven Discord timestamp styles compared on the same Unix values, with example outputs and guidance on choosing t, T, d, D, f, F or R.",
+  "datePublished": "2026-12-14",
+  "author": {
+    "@type": "Organization",
+    "name": "Format Field Guide"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Format Field Guide"
+  },
+  "mainEntityOfPage": "https://musesaddam.github.io/format-field-guide/discord-timestamp-styles-t-t-d-d-f-f-r.html"
+}
+</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">Format <span>Field Guide</span></a>
+<nav aria-label="Primary">
+<a href="index.html">Index</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</div></header>
+<main>
+<article>
+<p class="kicker">Reference / Styles</p>
+<h1>Discord Timestamp Styles t, T, d, D, f, F and R, Side by Side</h1>
+<p class="lede">Seven letters, one stored moment. This page puts every Discord timestamp style on the same values so you can see exactly what each letter adds, removes, or rewords before you post.</p>
+<p>A Discord timestamp has the form <code>&lt;t:UNIX:STYLE&gt;</code>, where UNIX is a count of seconds since 1 January 1970 UTC and STYLE is a single letter. Swap the letter and the underlying moment stays identical while the rendered text changes completely. That separation is the whole design: authors store precision once, readers get a display matched to their locale and timezone. The <a href="index.html">Format Field Guide index</a> lists the same seven styles in a compact table if you only need a quick lookup.</p>
+<p>One caution applies to every example here. Discord renders timestamps following each reader's locale and timezone, so 4:20 PM might appear as 16:20 elsewhere and a short date might swap day and month order. Treat example outputs as illustrations of shape, not guaranteed strings.</p>
+<h2>The seven styles on one value</h2>
+<p>The table uses <code>1735689600</code>, midnight UTC on 1 January 2025. Notice how much each style keeps: time styles drop the date, date styles drop the clock, only <code>f</code> and <code>F</code> carry both, and only <code>R</code> is relative to now.</p>
+<div class="table-wrap"><table>
+<caption>Table 1. One Unix value, seven renderings (example outputs)</caption>
+<thead><tr><th>Style</th><th>Name</th><th>Code</th><th>Example output</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td><code>t</code></td><td>Short time</td><td><code>&lt;t:1735689600:t&gt;</code></td><td>12:00 AM</td><td>Same day schedules</td></tr>
+<tr><td><code>T</code></td><td>Long time</td><td><code>&lt;t:1735689600:T&gt;</code></td><td>12:00:00 AM</td><td>Second level precision</td></tr>
+<tr><td><code>d</code></td><td>Short date</td><td><code>&lt;t:1735689600:d&gt;</code></td><td>01/01/2025</td><td>Compact date columns</td></tr>
+<tr><td><code>D</code></td><td>Long date</td><td><code>&lt;t:1735689600:D&gt;</code></td><td>January 1, 2025</td><td>Deadlines, birthdays</td></tr>
+<tr><td><code>f</code></td><td>Short date/time</td><td><code>&lt;t:1735689600:f&gt;</code></td><td>January 1, 2025 12:00 AM</td><td>General announcements</td></tr>
+<tr><td><code>F</code></td><td>Long date/time</td><td><code>&lt;t:1735689600:F&gt;</code></td><td>Wednesday, January 1, 2025 12:00 AM</td><td>Events, launches</td></tr>
+<tr><td><code>R</code></td><td>Relative</td><td><code>&lt;t:1735689600:R&gt;</code></td><td>2 years ago, or similar</td><td>Countdowns, recency</td></tr>
+</tbody></table></div>
+<h2>Time only: t and T</h2>
+<p>The lowercase <code>t</code> renders a short time such as 4:20 PM. It suits messages where the day is already established, such as a raid plan posted that morning. The risk: a reader opening the message two days later sees a clock time with no date and may assume it means today.</p>
+<p>Uppercase <code>T</code> adds seconds, giving 4:20:30 PM. Reach for it when seconds carry real information, such as a speedrun start or a precise log entry. In ordinary announcements the extra digits add noise. <code>&lt;t:1735689600:T&gt;</code> and <code>&lt;t:1735689600:t&gt;</code> describe the same instant; the longer form only earns its place if that final :00 matters.</p>
+<h2>Date only: d and D</h2>
+<p>Lowercase <code>d</code> renders a short numeric date such as 01/01/2025, with field order set by reader locale. It is compact enough for tables and lists, but numeric dates carry an ambiguity problem: 01/02/2025 means January 2 in one locale and 1 February in another. Our comparison of <a href="short-vs-long-discord-date-formats.html">short vs long Discord date formats</a> works through that trade.</p>
+<p>Uppercase <code>D</code> spells the month out, as in January 1, 2025. It costs a few more characters and removes the ambiguity, because a written month cannot be misread as a day number. For deadlines and release dates, <code>D</code> is usually the safer default.</p>
+<h2>Date and time together: f and F</h2>
+<p>Lowercase <code>f</code> combines a written date with a short time: January 1, 2025 12:00 AM. It is also the default style, so <code>&lt;t:1735689600&gt;</code> with no letter renders the same way. That makes <code>f</code> the natural choice for general announcements.</p>
+<p>Uppercase <code>F</code> adds the weekday: Wednesday, January 1, 2025 12:00 AM. People plan around weekdays, so "Saturday" often communicates more than the numeric date. Use <code>F</code> for events and maintenance windows. If you are unsure how each character works, the <a href="anatomy-of-a-discord-timestamp.html">anatomy of a Discord timestamp</a> breaks the syntax apart.</p>
+<h2>Relative time: R</h2>
+<p>The <code>R</code> style renders a phrase relative to the current moment, such as "in 3 days", "2 hours ago", or "in 5 minutes". It updates as time passes, which makes it ideal for countdowns and for showing how fresh a post is. A message saying a server restarts <code>&lt;t:1735689600:R&gt;</code> stays useful without edits, because Discord recalculates the phrase for every reader at view time.</p>
+<p>Relative phrasing hides the exact moment, though. 'In 3 days' does not say whether the event falls on a reader's Friday evening or Saturday morning. A common pattern pairs both forms: the long format for the record, the relative format in parentheses for urgency.</p>
+<div class="note"><p><strong>Case matters.</strong> The letters are case sensitive, and each case is a different style. Typing <code>&lt;t:1735689600:F&gt;</code> when you meant <code>f</code> adds a weekday; typing <code>D</code> when you meant <code>d</code> swaps a numeric date for a written one. Neither is an error Discord will warn you about, so check the letter before posting.</p></div>
+<h2>Choosing in practice</h2>
+<ul>
+<li>Event or launch announcement: <code>F</code>, optionally paired with <code>R</code>.</li>
+<li>Everyday announcement with a date and time: <code>f</code>.</li>
+<li>Deadline or date with no set hour: <code>D</code>.</li>
+<li>Dense tables and logs: <code>d</code> for dates, <code>t</code> for times, <code>T</code> when seconds count.</li>
+<li>Countdown or recency signal: <code>R</code>, backed by an absolute style nearby.</li>
+</ul>
+<p>The official <a href="https://discord.com/developers/docs/reference">Discord developer documentation reference</a> documents this markdown syntax alongside the rest of the message formatting rules, and it is the source to check if a style ever behaves differently than this table suggests.</p>
+</article>
+</main>
+<footer>
+<span>Format Field Guide. A technical reference for Discord timestamp formats.</span>
+<span><a href="about.html">About</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="privacy.html">Privacy</a></span>
+</footer>
+</body>
+</html>

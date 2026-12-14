@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomy of a Discord Timestamp: Angle Brackets, Unix Seconds, Style Letter | Format Field Guide</title>
+<meta name="description" content="The five parts of a Discord timestamp code explained: angle brackets, the t marker, Unix seconds, the style letter, and common failure modes.">
+<link rel="canonical" href="https://musesaddam.github.io/format-field-guide/anatomy-of-a-discord-timestamp.html">
+<meta property="og:title" content="Anatomy of a Discord Timestamp: Angle Brackets, Unix Seconds, Style Letter">
+<meta property="og:description" content="The five parts of a Discord timestamp code explained: angle brackets, the t marker, Unix seconds, the style letter, and common failure modes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://musesaddam.github.io/format-field-guide/anatomy-of-a-discord-timestamp.html">
+<meta property="og:site_name" content="Format Field Guide">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Anatomy of a Discord Timestamp: Angle Brackets, Unix Seconds, Style Letter",
+  "description": "The five parts of a Discord timestamp code explained: angle brackets, the t marker, Unix seconds, the style letter, and common failure modes.",
+  "datePublished": "2026-12-14",
+  "author": {
+    "@type": "Organization",
+    "name": "Format Field Guide"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Format Field Guide"
+  },
+  "mainEntityOfPage": "https://musesaddam.github.io/format-field-guide/anatomy-of-a-discord-timestamp.html"
+}
+</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">Format <span>Field Guide</span></a>
+<nav aria-label="Primary">
+<a href="index.html">Index</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</div></header>
+<main>
+<article>
+<p class="kicker">Reference / Syntax</p>
+<h1>Anatomy of a Discord Timestamp: Angle Brackets, Unix Seconds, Style Letter</h1>
+<p class="lede">A Discord timestamp is five parts in a fixed order. When a code renders as plain text instead of a formatted date, one of those parts is malformed. This page names each part and the failure it causes.</p>
+<p>Take a working example: <code>&lt;t:1735689600:F&gt;</code>. It renders as a long date and time with weekday, adjusted to each reader's timezone and locale. The compact index on the <a href="index.html">Format Field Guide homepage</a> shows the same value in all seven styles. Here the goal is different: pull the code apart so you can diagnose your own.</p>
+<div class="table-wrap"><table>
+<caption>Table 1. The five parts of &lt;t:1735689600:F&gt;</caption>
+<thead><tr><th>Part</th><th>Text</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td>Opening bracket</td><td><code>&lt;</code></td><td>Starts the markdown construct</td></tr>
+<tr><td>Marker</td><td><code>t</code></td><td>Identifies the construct as a timestamp</td></tr>
+<tr><td>Unix seconds</td><td><code>1735689600</code></td><td>The exact moment, in seconds since 1 January 1970 UTC</td></tr>
+<tr><td>Style letter</td><td><code>F</code></td><td>Selects one of seven display styles</td></tr>
+<tr><td>Closing bracket</td><td><code>&gt;</code></td><td>Ends the construct</td></tr>
+</tbody></table></div>
+<h2>Angle brackets: the delimiters</h2>
+<p>The opening <code>&lt;</code> and closing <code>&gt;</code> tell Discord's markdown parser where the construct begins and ends. Leave one out and the whole thing is ordinary text. This is also why timestamps resemble other Discord constructs such as user mentions and channel links: they share the angle bracket convention, with the letter after the bracket deciding what the construct means.</p>
+<p>One consequence matters for documentation. Paste <code>&lt;t:1735689600:F&gt;</code> into a Discord message to show the syntax and Discord renders it as a date, hiding the code you wanted to display. Wrap teaching examples in backticks or a code block so the parser leaves them alone.</p>
+<h2>The t marker and the colons</h2>
+<p>Immediately after the opening bracket comes a lowercase <code>t</code>, then a colon. That marker is fixed. It is not the style letter, even though one style also happens to be <code>t</code> for short time. In <code>&lt;t:1735689600:t&gt;</code> the first <code>t</code> says "this is a timestamp" and the second <code>t</code> says "render it as a short time". Confusing the two is common when reading codes quickly.</p>
+<p>Colons separate the fields: marker, seconds, style. There is no room for spaces. A code written as <code>&lt;t: 1735689600 :F&gt;</code> will not parse, because the parser expects digits directly after the first colon and a single letter directly after the second. When a timestamp fails silently, stray spaces copied from a formatted document are a frequent cause.</p>
+<h2>Unix seconds: the stored moment</h2>
+<p>The number is Unix time: a count of seconds elapsed since 00:00:00 UTC on 1 January 1970, a reference point called the epoch. The value <code>1735689600</code> corresponds to midnight UTC on 1 January 2025. Because the count is anchored to UTC and carries no timezone of its own, Discord can convert it into any reader's local time without ambiguity. The background on this counting system is covered in the <a href="https://en.wikipedia.org/wiki/Unix_time">Wikipedia article on Unix time</a>.</p>
+<p>Three properties are worth memorising. First, it counts seconds, not milliseconds; a 13 digit value lands tens of thousands of years in the future, a bug examined in <a href="unix-seconds-vs-milliseconds.html">Unix seconds vs milliseconds</a>. Second, it is an integer, so floor any decimal value before posting. Third, negative values reach before 1970, though most community use sits in the present decade with 10 digit values.</p>
+<h2>The style letter</h2>
+<p>The final field is one letter from the set <code>t</code>, <code>T</code>, <code>d</code>, <code>D</code>, <code>f</code>, <code>F</code>, <code>R</code>. Case is significant: lowercase and uppercase variants are different styles, not interchangeable spellings. Lowercase <code>f</code> gives a short date and time, while uppercase <code>F</code> adds the weekday. Our side by side comparison of <a href="discord-timestamp-styles-t-t-d-d-f-f-r.html">Discord timestamp styles t, T, d, D, f, F and R</a> shows the rendered difference for each letter.</p>
+<p>The style field is also the one optional part. Omit it, writing <code>&lt;t:1735689600&gt;</code>, and Discord falls back to the <code>f</code> style, a short date and time such as January 1, 2025 12:00 AM in example locales. That default is convenient for quick posts, but explicit letters make intent clearer when a message will be read for months, such as a pinned rules post or an event announcement.</p>
+<h2>Failure modes, part by part</h2>
+<div class="table-wrap"><table>
+<caption>Table 2. Common malformed codes and what readers see</caption>
+<thead><tr><th>Code as typed</th><th>Problem</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>t:1735689600:F</code></td><td>Missing angle brackets</td><td>Plain text</td></tr>
+<tr><td><code>&lt;t: 1735689600:F&gt;</code></td><td>Space after colon</td><td>Plain text</td></tr>
+<tr><td><code>&lt;t:1735689600000:F&gt;</code></td><td>Milliseconds, 13 digits</td><td>Date far in the future</td></tr>
+<tr><td><code>&lt;t:1735689600:X&gt;</code></td><td>Unknown style letter</td><td>Plain text or fallback</td></tr>
+<tr><td><code>&lt;t:1735689600.5:F&gt;</code></td><td>Decimal point in seconds</td><td>Plain text</td></tr>
+<tr><td><code>&lt;t:1735689600:f&gt;</code></td><td>None, valid code</td><td>Short date and time</td></tr>
+</tbody></table></div>
+<p>Notice the pattern: syntax errors fail quietly as plain text, while a well formed code with a wrong number renders confidently as the wrong date. The second category is more dangerous because nothing looks broken. Checking digit count catches the worst of it: current era values have 10 digits.</p>
+<h2>A quick self check</h2>
+<ol>
+<li>Brackets present at both ends, with no spaces inside.</li>
+<li>Lowercase <code>t</code> marker right after the opening bracket.</li>
+<li>Integer seconds, 10 digits for present day dates, no decimal point.</li>
+<li>One style letter, correct case, or no letter for the <code>f</code> default.</li>
+</ol>
+<p>Run through that list and nearly every broken timestamp explains itself: five parts, no options, no timezone field, because the reader's client supplies everything the code leaves out.</p>
+</article>
+</main>
+<footer>
+<span>Format Field Guide. A technical reference for Discord timestamp formats.</span>
+<span><a href="about.html">About</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="privacy.html">Privacy</a></span>
+</footer>
+</body>
+</html>

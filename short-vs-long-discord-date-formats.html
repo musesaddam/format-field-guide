@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short vs Long Discord Date Formats: Picking d, D, f or F | Format Field Guide</title>
+<meta name="description" content="Choosing among Discord date styles d, D, f and F: compactness, locale ambiguity, weekday value, and a decision matrix for announcements.">
+<link rel="canonical" href="https://musesaddam.github.io/format-field-guide/short-vs-long-discord-date-formats.html">
+<meta property="og:title" content="Short vs Long Discord Date Formats: Picking d, D, f or F">
+<meta property="og:description" content="Choosing among Discord date styles d, D, f and F: compactness, locale ambiguity, weekday value, and a decision matrix for announcements.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://musesaddam.github.io/format-field-guide/short-vs-long-discord-date-formats.html">
+<meta property="og:site_name" content="Format Field Guide">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Short vs Long Discord Date Formats: Picking d, D, f or F",
+  "description": "Choosing among Discord date styles d, D, f and F: compactness, locale ambiguity, weekday value, and a decision matrix for announcements.",
+  "datePublished": "2026-12-14",
+  "author": {
+    "@type": "Organization",
+    "name": "Format Field Guide"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Format Field Guide"
+  },
+  "mainEntityOfPage": "https://musesaddam.github.io/format-field-guide/short-vs-long-discord-date-formats.html"
+}
+</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">Format <span>Field Guide</span></a>
+<nav aria-label="Primary">
+<a href="index.html">Index</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</div></header>
+<main>
+<article>
+<p class="kicker">Reference / Date formats</p>
+<h1>Short vs Long Discord Date Formats: Picking d, D, f or F</h1>
+<p class="lede">Four of the seven Discord timestamp styles carry a date. Choosing among d, D, f and F is a trade between compactness, clarity, and how much planning information the reader needs.</p>
+<p>All four styles store the same kind of value, a Unix seconds count inside <code>&lt;t:UNIX:STYLE&gt;</code>, and all four render in the reader's locale and timezone. The <a href="index.html">Format Field Guide index</a> shows the full set of seven styles; this page narrows the question to the date carrying four and the situations each one serves. Example outputs below assume a US style locale, so treat the shapes as illustrations rather than promises about any single reader's screen.</p>
+<div class="table-wrap"><table>
+<caption>Table 1. The four date styles on &lt;t:1735689600:...&gt;</caption>
+<thead><tr><th>Style</th><th>Example output</th><th>Carries time?</th><th>Weekday?</th><th>Typical width</th></tr></thead>
+<tbody>
+<tr><td><code>d</code></td><td>01/01/2025</td><td>No</td><td>No</td><td>10 characters</td></tr>
+<tr><td><code>D</code></td><td>January 1, 2025</td><td>No</td><td>No</td><td>15 characters</td></tr>
+<tr><td><code>f</code></td><td>January 1, 2025 12:00 AM</td><td>Yes</td><td>No</td><td>24 characters</td></tr>
+<tr><td><code>F</code></td><td>Wednesday, January 1, 2025 12:00 AM</td><td>Yes</td><td>Yes</td><td>35 characters</td></tr>
+</tbody></table></div>
+<h2>d: compact, numeric, locale dependent</h2>
+<p>The <code>d</code> style renders a short numeric date such as 01/01/2025. Its strength is width. In a table of twenty deadlines, or a bot message listing match dates in a column, numeric dates align neatly and scan fast. For readers who share one locale convention, there is no downside.</p>
+<p>The weakness appears in mixed audiences. Numeric field order follows the reader locale, so the same code shows 01/02/2025 to one reader and 02/01/2025 to another, both correct in their own convention. That is correct behaviour, yet it creates real risk when readers quote the date back to each other as text. A screenshot or a copied "01/02" carries no locale with it, and the ambiguity returns. The international standard for unambiguous numeric dates is documented in the <a href="https://en.wikipedia.org/wiki/ISO_8601">Wikipedia article on ISO 8601</a>, and Discord's written month styles sidestep the problem in a different way, by spelling the month out.</p>
+<h2>D: the written date, no clock</h2>
+<p>Uppercase <code>D</code> renders January 1, 2025. The written month removes all field order doubt, at a modest width cost. Use it when the day matters and the hour does not: application deadlines at end of day, release dates, anniversaries, and schedule overviews where times live elsewhere.</p>
+<p>One subtlety deserves attention. A date only style still stores an exact moment, including an hour. If you pick midnight UTC as the stored value, readers west of UTC may see the previous calendar day, because their local rendering of that moment falls on 31 December. When the calendar date itself is the message, storing midday UTC keeps the rendered date stable across most timezones. The same caution applies to <code>d</code>, and it is the single most common cause of "the date is off by one" reports.</p>
+<h2>f: date and time, the working default</h2>
+<p>Lowercase <code>f</code> renders January 1, 2025 12:00 AM, pairing the written date with a short clock time. It is also the style Discord uses when you omit the letter entirely, so <code>&lt;t:1735689600&gt;</code> and <code>&lt;t:1735689600:f&gt;</code> render identically. For routine announcements, meetings, and reminders, <code>f</code> carries everything a reader needs to act, without extra ceremony.</p>
+<p>Compare it with the neighbouring styles in the full <a href="discord-timestamp-styles-t-t-d-d-f-f-r.html">side by side styles comparison</a> and the pattern is clear: <code>f</code> is the middle of the range, neither the tersest nor the fullest. Middle options make good defaults precisely because they rarely look wrong.</p>
+<h2>F: adding the weekday</h2>
+<p>Uppercase <code>F</code> renders Wednesday, January 1, 2025 12:00 AM. The weekday earns its characters whenever readers plan by the week, which is most of the time. "Saturday evening" slots into a mental calendar faster than a bare date, and it exposes scheduling mistakes early: if your event is meant for Saturday but the rendered weekday says Friday, you have caught an error before your readers do.</p>
+<p>The cost is length. In a dense schedule listing ten events, <code>F</code> lines wrap on mobile and the list turns ragged. Reserve it for headline moments, and let supporting entries drop to <code>f</code> or <code>t</code> once the day is established.</p>
+<h2>A decision matrix</h2>
+<div class="table-wrap"><table>
+<caption>Table 2. Picking among d, D, f and F</caption>
+<thead><tr><th>Situation</th><th>Style</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><td>Table of many dates, one locale</td><td><code>d</code></td><td>Compact and aligned</td></tr>
+<tr><td>Deadline, mixed locales</td><td><code>D</code></td><td>Written month, no ambiguity</td></tr>
+<tr><td>Routine meeting or reminder</td><td><code>f</code></td><td>Date and time, moderate width</td></tr>
+<tr><td>Flagship event announcement</td><td><code>F</code></td><td>Weekday aids planning</td></tr>
+<tr><td>Date quoted outside Discord</td><td><code>D</code> or <code>F</code></td><td>Survives copying as text</td></tr>
+</tbody></table></div>
+<p>Two worked examples tie the matrix together. A tournament post might lead with <code>&lt;t:1735689600:F&gt;</code> for the final, then list earlier rounds with <code>&lt;t:1735689600:f&gt;</code> so the schedule stays readable. A bot posting in embeds faces the same choices inside fields and descriptions, which we cover in <a href="discord-timestamps-in-embeds-and-bots.html">Discord timestamps in embeds, webhooks and bot messages</a>.</p>
+<p>The short version: default to <code>f</code>, upgrade to <code>F</code> when the weekday helps people plan, drop to <code>D</code> when only the day matters, and keep <code>d</code> for compact lists where locale ambiguity cannot bite.</p>
+</article>
+</main>
+<footer>
+<span>Format Field Guide. A technical reference for Discord timestamp formats.</span>
+<span><a href="about.html">About</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="privacy.html">Privacy</a></span>
+</footer>
+</body>
+</html>

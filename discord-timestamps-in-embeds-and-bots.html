@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discord Timestamps in Embeds, Webhooks and Bot Messages | Format Field Guide</title>
+<meta name="description" content="Where Discord timestamp markdown renders in embeds and webhooks, and how the ISO 8601 embed footer timestamp field differs from markdown codes.">
+<link rel="canonical" href="https://musesaddam.github.io/format-field-guide/discord-timestamps-in-embeds-and-bots.html">
+<meta property="og:title" content="Discord Timestamps in Embeds, Webhooks and Bot Messages">
+<meta property="og:description" content="Where Discord timestamp markdown renders in embeds and webhooks, and how the ISO 8601 embed footer timestamp field differs from markdown codes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://musesaddam.github.io/format-field-guide/discord-timestamps-in-embeds-and-bots.html">
+<meta property="og:site_name" content="Format Field Guide">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Discord Timestamps in Embeds, Webhooks and Bot Messages",
+  "description": "Where Discord timestamp markdown renders in embeds and webhooks, and how the ISO 8601 embed footer timestamp field differs from markdown codes.",
+  "datePublished": "2026-12-14",
+  "author": {
+    "@type": "Organization",
+    "name": "Format Field Guide"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Format Field Guide"
+  },
+  "mainEntityOfPage": "https://musesaddam.github.io/format-field-guide/discord-timestamps-in-embeds-and-bots.html"
+}
+</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">Format <span>Field Guide</span></a>
+<nav aria-label="Primary">
+<a href="index.html">Index</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</div></header>
+<main>
+<article>
+<p class="kicker">Reference / Bots and embeds</p>
+<h1>Discord Timestamps in Embeds, Webhooks and Bot Messages</h1>
+<p class="lede">Timestamp markdown works inside bot messages and most of an embed, but an embed also has a separate timestamp field that follows different rules. Mixing the two mechanisms up is the usual source of confusion.</p>
+<p>Start with the familiar part. A timestamp code such as <code>&lt;t:1735689600:F&gt;</code> is message markdown. Anywhere Discord parses markdown in a message, the code renders as a date and time in each reader's locale and timezone. That includes ordinary message content sent by a bot, and it includes the text areas of an embed that support markdown. The <a href="index.html">Format Field Guide index</a> summarises the seven styles; this page is about where those codes survive inside automated messages.</p>
+<h2>Where timestamp markdown renders</h2>
+<div class="table-wrap"><table>
+<caption>Table 1. Timestamp markdown by location</caption>
+<thead><tr><th>Location</th><th>Renders?</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Message content</td><td>Yes</td><td>Full markdown, all seven styles</td></tr>
+<tr><td>Embed description</td><td>Yes</td><td>Full markdown, all seven styles</td></tr>
+<tr><td>Embed field values</td><td>Yes</td><td>Full markdown, good for schedules</td></tr>
+<tr><td>Embed field names</td><td>Limited</td><td>Do not rely on rendering here</td></tr>
+<tr><td>Embed title</td><td>Limited</td><td>Markdown support is restricted</td></tr>
+<tr><td>Embed footer text</td><td>No</td><td>Plain text only</td></tr>
+<tr><td>Embed footer timestamp</td><td>Different mechanism</td><td>ISO 8601 value set through the API</td></tr>
+</tbody></table></div>
+<p>The practical rule is simple: put timestamp codes in the description or in field values, where markdown parsing is complete. A schedule embed, for example, can give each match its own field with a value like <code>&lt;t:1735689600:f&gt;</code> followed by a relative <code>&lt;t:1735689600:R&gt;</code>, and every reader sees both in local terms. Titles and footer text are plain or near plain, so a code placed there shows up raw or not at all, which looks like a bug to your users.</p>
+<h2>The embed timestamp field is not markdown</h2>
+<p>Embeds carry a dedicated <code>timestamp</code> property in the API. When set, Discord displays it in the embed footer area, next to the footer text, formatted for each reader. This field does not take a <code>&lt;t:...&gt;</code> code and does not take Unix seconds. It takes an ISO 8601 date time string, such as <code>2025-01-01T00:00:00.000Z</code>, sent as part of the embed object in your API request.</p>
+<p>Keeping the two mechanisms straight prevents a classic error: pasting <code>&lt;t:1735689600:F&gt;</code> into the timestamp field, or pasting an ISO string into message content and expecting Discord to format it. Markdown codes belong in text. ISO strings belong in the embed object. The <a href="https://discord.com/developers/docs/reference">Discord developer documentation reference</a> defines the embed structure and its field types, and it is worth checking there before wiring up a new bot feature.</p>
+<h2>A webhook payload with both mechanisms</h2>
+<p>Webhooks accept the same embed objects as the bot API, so one payload can use both mechanisms at once: markdown timestamps in the description for the event time, and the ISO timestamp field for the footer.</p>
+<pre><code>{
+  "content": "Maintenance begins &lt;t:1735689600:F&gt; (&lt;t:1735689600:R&gt;)",
+  "embeds": [
+    {
+      "title": "Scheduled maintenance",
+      "description": "Servers go offline at &lt;t:1735689600:t&gt; and return by &lt;t:1735776000:t&gt;.",
+      "fields": [
+        { "name": "Starts", "value": "&lt;t:1735689600:F&gt;", "inline": true },
+        { "name": "Ends", "value": "&lt;t:1735776000:F&gt;", "inline": true }
+      ],
+      "timestamp": "2025-01-01T00:00:00.000Z",
+      "footer": { "text": "Status system" }
+    }
+  ]
+}</code></pre>
+<p>Read the payload with the table in mind. The content line, the description, and both field values contain markdown codes that Discord will render per reader. The <code>timestamp</code> property contains an ISO string that Discord formats in the footer. The footer text itself stays plain. Each mechanism sits in the place designed for it.</p>
+<h2>Building codes in bot code</h2>
+<p>Bots generate these codes by string interpolation: take a Unix seconds integer, choose a style letter, and format the result. The two failure points are units and type. Many languages hand you milliseconds by default, and a 13 digit value renders a date tens of thousands of years ahead, as detailed in <a href="unix-seconds-vs-milliseconds.html">Unix seconds vs milliseconds</a>. Divide by 1000 and floor the result before interpolating. Also make sure the value is an integer in the string, with no decimal point and no thousands separators.</p>
+<p>Style choice inside embeds follows the same logic as in plain messages, with width pressure added. Field values are narrow, especially inline fields, so <code>f</code> often fits where <code>F</code> wraps. Our guide to <a href="short-vs-long-discord-date-formats.html">short vs long Discord date formats</a> covers that trade, and the relative style <code>R</code> deserves a special mention here: in a status embed that gets edited over time, a relative timestamp keeps itself current between edits, because Discord recalculates it at view time.</p>
+<h2>Editing, caching, and testing</h2>
+<p>Edited messages re-render their timestamps, so a bot can correct a schedule by editing the original message rather than posting a new one. Readers see the updated local times with no action needed. This also means a wrong value is fixable in place, which is worth remembering before you delete and repost an announcement and lose its reactions and thread.</p>
+<p>Test in a private channel with two style letters and one relative code, and check the footer separately from the body. If the body renders but the footer looks wrong, suspect the ISO string, most often a missing timezone designator. If the footer is right but the body shows raw codes, the code is probably in a title or footer text field where markdown does not run.</p>
+</article>
+</main>
+<footer>
+<span>Format Field Guide. A technical reference for Discord timestamp formats.</span>
+<span><a href="about.html">About</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="privacy.html">Privacy</a></span>
+</footer>
+</body>
+</html>
